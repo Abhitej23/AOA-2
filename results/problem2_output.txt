@@ -1,0 +1,42 @@
+=== Problem 2: Wildlife Corridor Design ===
+Algorithm: Greedy Steiner Tree Approximation
+Problem Class: NP-Complete (via reduction to Steiner Tree)
+Approximation Ratio: 2(1 - 1/k) where k = number of terminals
+
+Vertices,Edges,Terminals,MinCost,Time_ms
+10,17,3,145,0.007
+20,57,4,72,0.019
+30,130,6,234,0.053
+40,227,8,201,0.119
+50,366,10,286,0.266
+75,841,15,382,1.304
+100,1508,20,454,4.254
+150,3360,30,470,17.245
+200,5942,40,694,45.476
+
+=== Sample Problem Instance ===
+Total locations: 7
+Critical habitats: 3
+Potential corridors: 11
+Minimum corridor cost: 85
+Nodes in solution: 3
+
+=== NP-Completeness Proof Sketch ===
+Steiner Tree in Graphs is NP-Complete
+
+1. Steiner Tree is in NP:
+   Given a solution tree T, we can verify in polynomial time:
+   - T connects all terminals: O(V) BFS/DFS
+   - T has total weight ≤ k: O(E) edge sum
+
+2. Reduction from Vertex Cover:
+   Given graph G=(V,E) and integer k for Vertex Cover:
+   - Create vertex v_i for each vertex in V
+   - For each edge (u,v) in E, create terminal t_uv
+   - Add edges: v_i to t_uv (weight 1) if v_i ∈ {u,v}
+   - Add edges: all v_i to new root r (weight 2)
+   - All terminals: {t_uv | (u,v) ∈ E} ∪ {r}
+
+   Vertex Cover of size ≤ k exists ⟺ Steiner Tree of cost ≤ k+|E| exists
+
+Therefore, Steiner Tree is NP-Complete.

@@ -1,0 +1,31 @@
+# Compiled binaries
+bin/
+*.o
+*.exe
+*.out
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db

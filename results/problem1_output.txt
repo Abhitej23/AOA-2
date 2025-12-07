@@ -1,0 +1,18 @@
+=== Problem 1: Marine Protected Area Network Design ===
+Algorithm: Edmonds-Karp (Max-Flow)
+Theoretical Complexity: O(V * E^2)
+
+Vertices,Edges,MaxFlow,Time_ms
+12,19,512,0.005
+22,50,1046,0.012
+32,95,1670,0.026
+42,156,2267,0.039
+52,231,2668,0.059
+76,479,4374,0.158
+102,842,5762,0.259
+
+=== Sample Problem Instance ===
+Spawning sites: 3
+Settlement sites: 3
+Ocean currents: 6
+Maximum larval flow: 270
