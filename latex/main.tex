@@ -224,7 +224,36 @@ These are equal.
 \textbf{Conclusion:} Since the bijection preserves flow values and maps valid solutions to valid solutions, maximizing network flow in $G'$ is equivalent to maximizing larval flow in the MPA network.
 \end{proof}
 
-\subsection{Algorithm}
+\subsection{Complete Algorithm}
+
+We now present the complete algorithm for solving the MPA network design problem, which includes the reduction to maximum flow and the solution procedure.
+
+\begin{algorithm}
+\caption{Marine Protected Area Network Design (Complete Solution)}
+\begin{algorithmic}[1]
+\REQUIRE $S$ (spawning sites), $H$ (settlement sites), $E_{curr}$ (currents), $\text{spawn}$, $\text{carry}$, $c$ (capacities)
+\ENSURE Maximum total larval flow
+\STATE \textbf{// Step 1: Construct flow network (Reduction)}
+\STATE Create vertices $V' \leftarrow \{s, t\} \cup S \cup H$
+\STATE Create empty edge set $E' \leftarrow \emptyset$ with capacity function $cap$
+\FOR{each spawning site $s_i \in S$}
+    \STATE Add edge $(s, s_i)$ to $E'$ with $cap(s, s_i) = \text{spawn}_i$
+\ENDFOR
+\FOR{each ocean current $(s_i, h_j) \in E_{curr}$}
+    \STATE Add edge $(s_i, h_j)$ to $E'$ with $cap(s_i, h_j) = c_{ij}$
+\ENDFOR
+\FOR{each settlement site $h_j \in H$}
+    \STATE Add edge $(h_j, t)$ to $E'$ with $cap(h_j, t) = \text{carry}_j$
+\ENDFOR
+\STATE \textbf{// Step 2: Solve maximum flow}
+\STATE $G' \leftarrow (V', E')$
+\STATE $\text{maxFlow} \leftarrow$ \textsc{EdmondsKarp}($G'$, $cap$, $s$, $t$) \COMMENT{Algorithm 2}
+\STATE \textbf{// Step 3: Return result}
+\RETURN $\text{maxFlow}$ \COMMENT{Maximum sustainable larval flow}
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Maximum Flow Subroutine}
 
 We use the Edmonds-Karp algorithm, which is a specific implementation of the Ford-Fulkerson method using BFS to find augmenting paths.
 
